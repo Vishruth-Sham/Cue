@@ -2,7 +2,7 @@
 
 ## Concept
 
-Segue DJ is a context-aware continuous DJ. The user does not configure genres, themes, or scenarios through forms. They brief the DJ in free text, paste playlists or song references, add group notes and vetoes, then let the system manage the next songs continuously.
+Cue is a context-aware continuous DJ. The user does not configure genres, themes, or scenarios through forms. They brief the DJ in free text, paste playlists or song references, add group notes and vetoes, then let the system manage the next songs continuously.
 
 ## Thesis
 

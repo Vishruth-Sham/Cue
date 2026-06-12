@@ -1,6 +1,6 @@
-# Segue DJ
+# Cue
 
-Segue DJ is an MVP prototype for a free-text, context-aware continuous music DJ.
+Cue is an MVP prototype for a free-text, context-aware continuous music DJ.
 
 The product idea: users brief the DJ in plain English, paste playlist links as reference DNA, add group preferences and vetoes, then let the system continuously manage the queue.
 
@@ -13,7 +13,7 @@ No build step is required. The current version is a static HTML/CSS/JS prototype
 ## Folder Structure
 
 ```text
-segue-dj/
+cue/
   index.html
   styles.css
   app.js

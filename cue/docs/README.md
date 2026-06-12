@@ -1,4 +1,4 @@
-# Segue DJ MVP Docs
+# Cue MVP Docs
 
 This folder is the searchable product memory for the continuous DJ MVP.
 
