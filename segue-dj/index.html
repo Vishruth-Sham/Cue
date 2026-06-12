@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Segue DJ MVP</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="brief-panel" aria-labelledby="brief-title">
+        <div class="brand-row">
+          <div class="mark" aria-hidden="true">S</div>
+          <div>
+            <h1 id="brief-title">Segue DJ</h1>
+            <p>Brief the room. The DJ keeps the next songs moving.</p>
+          </div>
+        </div>
+
+        <label class="field-label" for="sessionBrief">What are we soundtracking?</label>
+        <textarea id="sessionBrief" rows="9" spellcheck="true">Road trip to Big Sur, 4 friends, sunny morning. Use this playlist as the starting DNA: https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL. Breezy indie dance, warm vocals, nostalgic but not cheesy. Maya hates country and sad acoustic songs. Arjun wants a little Hindi or Bollywood every now and then. Start conversational, build energy after the first hour, make arrival feel cinematic.</textarea>
+
+        <div class="prompt-tools">
+          <button type="button" data-example="trip">Trip sample</button>
+          <button type="button" data-example="party">Party sample</button>
+          <button type="button" data-example="dinner">Dinner sample</button>
+        </div>
+
+        <label class="field-label" for="groupNotes">Group updates and vetoes</label>
+        <textarea id="groupNotes" rows="5" spellcheck="true">Maya: no country, no breakup songs.
+Arjun: likes Kaytranada, old Bollywood, and Hindi hooks.
+Sam: wants songs people recognize but not top-40 radio all night.</textarea>
+
+        <div class="actions-row">
+          <button class="primary-action" id="startSession" type="button">Start DJ Session</button>
+          <a href="./docs/README.md">Docs</a>
+        </div>
+      </section>
+
+      <section class="console-panel" aria-live="polite">
+        <div class="session-status">
+          <div>
+            <span class="eyebrow">Current phase</span>
+            <h2 id="phaseTitle">Waiting for brief</h2>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <span id="meterFill"></span>
+          </div>
+        </div>
+
+        <article class="now-playing">
+          <div class="cover-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <span class="eyebrow">Now playing</span>
+            <h3 id="nowTrack">No session yet</h3>
+            <p id="nowReason">Paste a vibe, playlist, song list, artist names, locations, or vetoes. The prototype will turn it into a DJ plan.</p>
+          </div>
+        </article>
+
+        <div class="control-grid" aria-label="DJ steering controls">
+          <button type="button" data-nudge="more energy">More energy</button>
+          <button type="button" data-nudge="less energy">Less energy</button>
+          <button type="button" data-nudge="more familiar">More familiar</button>
+          <button type="button" data-nudge="weirder">Weirder</button>
+          <button type="button" data-nudge="save the vibe">Save vibe</button>
+          <button type="button" data-nudge="kill this direction">Kill direction</button>
+        </div>
+
+        <div class="columns">
+          <section>
+            <div class="section-heading">
+              <h3>Up next</h3>
+              <button type="button" id="advanceTrack" class="icon-button" title="Advance one track">Next</button>
+            </div>
+            <ol id="queueList" class="queue-list"></ol>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <h3>Extracted intent</h3>
+            </div>
+            <div id="intentChips" class="chip-board"></div>
+          </section>
+        </div>
+
+        <section class="plan-panel">
+          <div class="section-heading">
+            <h3>Set plan</h3>
+          </div>
+          <div id="setPlan" class="timeline"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
