@@ -70,6 +70,19 @@ Response:
 
 ## Endpoints
 
+### `GET /api/config/status`
+
+Returns whether local provider keys and model configuration are available without exposing secret values.
+
+Response:
+
+- `geminiApiKey`
+- `lastfmApiKey`
+- `geminiModel`
+- `embeddingModel`
+- `embeddingDimensions`
+- `envFileLoaded`
+
 ### `POST /api/session/start`
 
 Request:
@@ -152,12 +165,13 @@ The pool becomes the bounded universe that Cue chooses from during the session.
 ```text
 free text
   -> Gemini or local heuristic intent extraction
-  -> fetch provider playlist items
-  -> build session setlist pool
-  -> enrich tracks with Last.fm/open metadata
-  -> create 256-dim embeddings
-  -> shortlist candidates
-  -> Gemini chooses next song from shortlist
+  -> sample/fallback queue today
+  -> target: fetch provider playlist items
+  -> target: build session setlist pool
+  -> target: enrich tracks with Last.fm/open metadata
+  -> target: create 256-dim embeddings
+  -> target: shortlist candidates
+  -> target: Gemini chooses next song from shortlist
   -> frontend YouTube playback if provider IDs are available
   -> feedback events update the next ranking request
 ```

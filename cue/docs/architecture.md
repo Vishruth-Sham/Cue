@@ -20,21 +20,36 @@ Free text + playlist links + group notes
 - Start with a responsive desktop/mobile layout.
 - Primary screens:
   - session brief
+  - set tracks / source input
   - DJ console
   - queue
-  - group notes
+  - grouped feedback panel
+  - backend status
   - event history
 
 ## Backend
 
 Responsibilities:
 
+- Serve the frontend during local development.
+- Load local `.env` configuration without exposing secrets.
 - OAuth token handling.
 - Provider API calls.
 - LLM prompt orchestration.
+- Last.fm enrichment.
+- Gemini embedding generation.
 - Session state persistence.
 - Event logging.
 - Candidate ranking.
+
+Current MVP endpoints:
+
+- `GET /api/config/status`
+- `POST /api/session/start`
+- `POST /api/feedback`
+- `POST /api/embed`
+- `POST /api/enrich/lastfm`
+- `GET /api/graph`
 
 ## Playback Providers
 
@@ -69,7 +84,7 @@ Spotify is still useful for controlling a user's real playback device through Sp
 
 ## Recommendation Brain
 
-The current prototype uses simple JavaScript heuristics for intent extraction. That is only a placeholder.
+The current prototype uses a small Python backend for the first real DJ-brain loop. Gemini can extract intent when a key is configured, and local heuristics/sample data remain as a fallback so the app still runs without provider credentials.
 
 The real product should not depend on a hand-built global graph as the main recommender. The better first architecture is a session-specific setlist pool built from playlists and user-provided sources.
 
@@ -150,6 +165,17 @@ Candidates should be scored against:
 - familiarity versus discovery target
 - transition quality
 - provider availability
+
+### Enrichment And Embeddings
+
+For imported or manually provided tracks, Cue should build compact derived metadata before asking the LLM to choose.
+
+Current direction:
+
+- Use Last.fm `track.getInfo` and `track.getTopTags` for public tags, wiki summary, listener/playcount stats, and provenance.
+- Build track embedding text from canonical title, artist, source playlist context, provider metadata, and derived tags.
+- Use Gemini `gemini-embedding-2` at 256 dimensions for semantic filtering.
+- Retrieve a semantic top set first, then apply rules and scoring before sending 10-30 candidates to Gemini.
 
 ### Role Of Graphs
 
