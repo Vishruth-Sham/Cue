@@ -8,6 +8,11 @@ This folder is the searchable product memory for the continuous DJ MVP.
 - [MVP Scope](./mvp-scope.md): what to build first and what to avoid.
 - [User Experience](./user-experience.md): free-text flow, group mode, vetoes, and live controls.
 - [Architecture](./architecture.md): frontend, backend, Spotify integration, and data model.
+- [Backend MVP](./backend.md): local API, Gemini hook, and static music graph.
+- [Setlist Pool](./setlist-pool.md): playlist-derived candidate pool and per-round LLM selection.
+- [Design System](./design-system.md): palette, contrast, and visual rules.
+- [Backlog](./backlog.md): canonical open product, data, engineering, and research items.
+- [Ideas / What's Next](./ideas.md): rough backlog before items become specs or tickets.
 - [Spotify API Notes](./spotify-api-notes.md): what Spotify can and cannot support.
 - [AI Coding Checklist](./ai-coding-checklist.md): guardrails for building with AI without losing details.
 - [Decision Log](./decision-log.md): product decisions made so far.
@@ -25,6 +30,11 @@ Use these terms when searching the docs:
 - `group-mode`
 - `veto`
 - `continuous-queue`
+- `ideas`
+- `backlog`
+- `whats-next`
+- `data-collection`
+- `setlist-pool`
 - `spotify-api`
 - `session-brain`
 - `dj-policy`

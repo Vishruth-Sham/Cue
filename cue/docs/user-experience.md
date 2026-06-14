@@ -2,11 +2,12 @@
 
 ## Primary Flow
 
-1. User connects Spotify.
+1. User opens Cue.
 2. User sees one main prompt: "What are we soundtracking?"
 3. User types or pastes anything:
    - context
    - playlist link
+   - YouTube video link or ID
    - artists
    - songs
    - location
@@ -15,7 +16,7 @@
 4. App summarizes what it understood.
 5. User starts the DJ.
 6. App feeds a continuous queue.
-7. User and group steer through text or quick controls.
+7. User and group steer from one feedback panel.
 
 ## Free-Text Rule
 
@@ -44,8 +45,10 @@ Group members can contribute:
 
 MVP version:
 
-- one shared group notes box
+- one shared feedback panel
 - host controls playback
+- structured feedback types can only be submitted once per session
+- free-text feedback can be submitted as needed
 
 Later version:
 
@@ -70,7 +73,7 @@ Examples:
 
 ## Live Controls
 
-The quick controls are shortcuts for common natural-language steering:
+The quick controls live beside group text feedback in one panel. They are shortcuts for common natural-language steering:
 
 - More energy
 - Less energy
@@ -79,4 +82,6 @@ The quick controls are shortcuts for common natural-language steering:
 - Save vibe
 - Kill direction
 
-The user should also be able to type live updates in later builds.
+Each structured feedback type should only be submitted once per session. After submission, the control becomes disabled so the event log does not get spammed with repeated copies of the same signal.
+
+The user can also type live updates in the same panel.

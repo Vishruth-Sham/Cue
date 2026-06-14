@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cue MVP</title>
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=cue-minimal-1">
   </head>
   <body>
     <main class="app-shell">
       <section class="brief-panel" aria-labelledby="brief-title">
         <div class="brand-row">
-          <div class="mark" aria-hidden="true">S</div>
+          <img class="brand-logo" src="./assets/cue-logo.svg" alt="Cue">
           <div>
             <h1 id="brief-title">Cue</h1>
             <p>Brief the room. The DJ keeps the next songs moving.</p>
@@ -18,18 +18,28 @@
         </div>
 
         <label class="field-label" for="sessionBrief">What are we soundtracking?</label>
-        <textarea id="sessionBrief" rows="9" spellcheck="true">Road trip to Big Sur, 4 friends, sunny morning. Use this playlist as the starting DNA: https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL. Breezy indie dance, warm vocals, nostalgic but not cheesy. Maya hates country and sad acoustic songs. Arjun wants a little Hindi or Bollywood every now and then. Start conversational, build energy after the first hour, make arrival feel cinematic.</textarea>
+        <textarea id="sessionBrief" rows="7" spellcheck="true">Road trip to Big Sur, 4 friends, sunny morning. Breezy indie dance, warm vocals, nostalgic but not cheesy. Maya hates country and sad acoustic songs. Arjun wants a little Hindi or Bollywood every now and then. Start conversational, build energy after the first hour, make arrival feel cinematic.</textarea>
+
+        <section class="source-panel" aria-labelledby="source-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Set tracks</span>
+              <h2 id="source-title">Sources</h2>
+            </div>
+            <span id="sourceStatus" class="source-status">0 sources</span>
+          </div>
+          <label class="field-label" for="setSources">Playlists, song links, or seed tracks</label>
+          <textarea id="setSources" rows="6" spellcheck="false">https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL
+M83 - Midnight City
+Kaytranada - Lite Spots
+The Temper Trap - Sweet Disposition</textarea>
+        </section>
 
         <div class="prompt-tools">
           <button type="button" data-example="trip">Trip sample</button>
           <button type="button" data-example="party">Party sample</button>
           <button type="button" data-example="dinner">Dinner sample</button>
         </div>
-
-        <label class="field-label" for="groupNotes">Group updates and vetoes</label>
-        <textarea id="groupNotes" rows="5" spellcheck="true">Maya: no country, no breakup songs.
-Arjun: likes Kaytranada, old Bollywood, and Hindi hooks.
-Sam: wants songs people recognize but not top-40 radio all night.</textarea>
 
         <div class="actions-row">
           <button class="primary-action" id="startSession" type="button">Start DJ Session</button>
@@ -42,6 +52,7 @@ Sam: wants songs people recognize but not top-40 radio all night.</textarea>
           <div>
             <span class="eyebrow">Current phase</span>
             <h2 id="phaseTitle">Waiting for brief</h2>
+            <p id="brainStatus" class="brain-status">Brain: local frontend</p>
           </div>
           <div class="meter" aria-hidden="true">
             <span id="meterFill"></span>
@@ -49,9 +60,6 @@ Sam: wants songs people recognize but not top-40 radio all night.</textarea>
         </div>
 
         <article class="now-playing">
-          <div class="cover-grid" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
           <div>
             <span class="eyebrow">Now playing</span>
             <h3 id="nowTrack">No session yet</h3>
@@ -59,14 +67,53 @@ Sam: wants songs people recognize but not top-40 radio all night.</textarea>
           </div>
         </article>
 
-        <div class="control-grid" aria-label="DJ steering controls">
-          <button type="button" data-nudge="more energy">More energy</button>
-          <button type="button" data-nudge="less energy">Less energy</button>
-          <button type="button" data-nudge="more familiar">More familiar</button>
-          <button type="button" data-nudge="weirder">Weirder</button>
-          <button type="button" data-nudge="save the vibe">Save vibe</button>
-          <button type="button" data-nudge="kill this direction">Kill direction</button>
-        </div>
+        <section class="youtube-panel" aria-labelledby="youtube-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Playback source</span>
+              <h3 id="youtube-title">YouTube player</h3>
+            </div>
+            <span id="youtubeStatus" class="source-status">Paste links to connect playback</span>
+          </div>
+          <div class="player-shell">
+            <div id="youtubePlayer">
+              <div class="player-placeholder">
+                <strong>No YouTube video loaded</strong>
+                <span>Mention a YouTube link or video ID in the brief, then start the session.</span>
+              </div>
+            </div>
+            <div id="playerNotice" class="player-notice" hidden></div>
+          </div>
+          <div class="player-actions">
+            <button type="button" id="loadYoutube">Load current YouTube track</button>
+            <button type="button" id="nextYoutube">Next YouTube video</button>
+          </div>
+        </section>
+
+        <section class="feedback-panel" aria-labelledby="feedback-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Group mode</span>
+              <h3 id="feedback-title">Feedback</h3>
+            </div>
+            <span id="feedbackStatus" class="source-status">No feedback submitted</span>
+          </div>
+
+          <label class="field-label" for="groupFeedback">Group update or veto</label>
+          <textarea id="groupFeedback" rows="4" spellcheck="true">Maya: no country, no breakup songs.
+Arjun: likes Kaytranada, old Bollywood, and Hindi hooks.
+Sam: wants songs people recognize but not top-40 radio all night.</textarea>
+
+          <div class="feedback-actions" aria-label="DJ steering controls">
+            <button type="button" data-feedback-type="energy-up" data-nudge="more energy">More energy</button>
+            <button type="button" data-feedback-type="energy-down" data-nudge="less energy">Less energy</button>
+            <button type="button" data-feedback-type="familiarity-up" data-nudge="more familiar">More familiar</button>
+            <button type="button" data-feedback-type="discovery-up" data-nudge="weirder">Weirder</button>
+            <button type="button" data-feedback-type="save-vibe" data-nudge="save the vibe">Save vibe</button>
+            <button type="button" data-feedback-type="kill-direction" data-nudge="kill this direction">Kill direction</button>
+            <button type="button" id="submitGroupFeedback" class="primary-action">Submit text</button>
+          </div>
+        </section>
 
         <div class="columns">
           <section>
@@ -79,21 +126,14 @@ Sam: wants songs people recognize but not top-40 radio all night.</textarea>
 
           <section>
             <div class="section-heading">
-              <h3>Extracted intent</h3>
+              <h3>Why up next</h3>
             </div>
             <div id="intentChips" class="chip-board"></div>
           </section>
         </div>
-
-        <section class="plan-panel">
-          <div class="section-heading">
-            <h3>Set plan</h3>
-          </div>
-          <div id="setPlan" class="timeline"></div>
-        </section>
       </section>
     </main>
 
-    <script src="./app.js"></script>
+    <script src="./app.js?v=cue-minimal-1"></script>
   </body>
 </html>
