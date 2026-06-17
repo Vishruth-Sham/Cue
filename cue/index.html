@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cue MVP</title>
-    <link rel="stylesheet" href="./styles.css?v=cue-minimal-1">
+    <link rel="stylesheet" href="./styles.css?v=cue-no-repeat-1">
   </head>
   <body>
     <main class="app-shell">
@@ -13,127 +13,112 @@
           <img class="brand-logo" src="./assets/cue-logo.svg" alt="Cue">
           <div>
             <h1 id="brief-title">Cue</h1>
-            <p>Brief the room. The DJ keeps the next songs moving.</p>
+            <p>Continuous DJ</p>
           </div>
         </div>
 
-        <label class="field-label" for="sessionBrief">What are we soundtracking?</label>
-        <textarea id="sessionBrief" rows="7" spellcheck="true">Road trip to Big Sur, 4 friends, sunny morning. Breezy indie dance, warm vocals, nostalgic but not cheesy. Maya hates country and sad acoustic songs. Arjun wants a little Hindi or Bollywood every now and then. Start conversational, build energy after the first hour, make arrival feel cinematic.</textarea>
+        <label class="field-label" for="sessionBrief">Brief</label>
+        <textarea id="sessionBrief" rows="7" spellcheck="true" autocomplete="off" placeholder="Road trip with 4 friends. Sunny, warm, indie dance. Start easy, build energy later. No country or sad acoustic songs."></textarea>
+        <p id="briefNotice" class="form-note">Text only.</p>
 
         <section class="source-panel" aria-labelledby="source-title">
           <div class="section-heading">
             <div>
-              <span class="eyebrow">Set tracks</span>
+              <span class="eyebrow">Set</span>
               <h2 id="source-title">Sources</h2>
             </div>
             <span id="sourceStatus" class="source-status">0 sources</span>
           </div>
-          <label class="field-label" for="setSources">Playlists, song links, or seed tracks</label>
-          <textarea id="setSources" rows="6" spellcheck="false">https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL
-M83 - Midnight City
-Kaytranada - Lite Spots
-The Temper Trap - Sweet Disposition</textarea>
+          <div class="source-builder">
+            <div class="source-group">
+              <label class="field-label" for="spotifySourceInput">Spotify</label>
+              <div class="inline-builder">
+                <input id="spotifySourceInput" type="url" inputmode="url" autocomplete="off" placeholder="Paste a Spotify playlist link">
+                <button id="addSpotifySource" type="button" class="secondary-action">Add</button>
+              </div>
+              <ul id="spotifySourceList" class="source-list" aria-live="polite"></ul>
+            </div>
+          </div>
+          <p id="sourceNotice" class="form-note">Playlist links only.</p>
         </section>
 
-        <div class="prompt-tools">
-          <button type="button" data-example="trip">Trip sample</button>
-          <button type="button" data-example="party">Party sample</button>
-          <button type="button" data-example="dinner">Dinner sample</button>
+        <div class="actions-row">
+          <button class="primary-action" id="startSession" type="button">Start</button>
+          <a href="./docs/README.md">Docs</a>
         </div>
 
-        <div class="actions-row">
-          <button class="primary-action" id="startSession" type="button">Start DJ Session</button>
-          <a href="./docs/README.md">Docs</a>
+        <div id="sessionProgress" class="session-progress" hidden>
+          <div class="progress-spinner" aria-hidden="true">
+            <span class="progress-spinner-core"></span>
+          </div>
+          <div class="session-progress-copy">
+            <strong id="sessionProgressTitle">Preparing</strong>
+            <p id="sessionProgressDetail">Loading session.</p>
+          </div>
         </div>
       </section>
 
       <section class="console-panel" aria-live="polite">
-        <div class="session-status">
-          <div>
-            <span class="eyebrow">Current phase</span>
-            <h2 id="phaseTitle">Waiting for brief</h2>
-            <p id="brainStatus" class="brain-status">Brain: local frontend</p>
-          </div>
-          <div class="meter" aria-hidden="true">
-            <span id="meterFill"></span>
-          </div>
-        </div>
-
-        <article class="now-playing">
-          <div>
-            <span class="eyebrow">Now playing</span>
-            <h3 id="nowTrack">No session yet</h3>
-            <p id="nowReason">Paste a vibe, playlist, song list, artist names, locations, or vetoes. The prototype will turn it into a DJ plan.</p>
-          </div>
-        </article>
-
-        <section class="youtube-panel" aria-labelledby="youtube-title">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">Playback source</span>
-              <h3 id="youtube-title">YouTube player</h3>
-            </div>
-            <span id="youtubeStatus" class="source-status">Paste links to connect playback</span>
-          </div>
-          <div class="player-shell">
-            <div id="youtubePlayer">
-              <div class="player-placeholder">
-                <strong>No YouTube video loaded</strong>
-                <span>Mention a YouTube link or video ID in the brief, then start the session.</span>
+        <div class="hero-stage">
+          <section class="youtube-panel" aria-labelledby="youtube-title">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Playback</span>
+                <h3 id="youtube-title">Now playing</h3>
               </div>
+              <span id="youtubeStatus" class="source-status">Idle</span>
+            </div>
+            <div id="nowPlayingCard" class="now-playing-card"></div>
+            <div class="player-shell">
+              <div id="youtubePlayer">
+                <div class="player-placeholder">
+                  <strong>No video</strong>
+                  <span>Start to load playback.</span>
+                </div>
             </div>
             <div id="playerNotice" class="player-notice" hidden></div>
           </div>
-          <div class="player-actions">
-            <button type="button" id="loadYoutube">Load current YouTube track</button>
-            <button type="button" id="nextYoutube">Next YouTube video</button>
-          </div>
-        </section>
-
-        <section class="feedback-panel" aria-labelledby="feedback-title">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">Group mode</span>
-              <h3 id="feedback-title">Feedback</h3>
+            <div class="player-actions">
+              <button type="button" id="loadYoutube">Load current YouTube track</button>
+              <button type="button" id="nextYoutube">Next YouTube video</button>
             </div>
-            <span id="feedbackStatus" class="source-status">No feedback submitted</span>
-          </div>
-
-          <label class="field-label" for="groupFeedback">Group update or veto</label>
-          <textarea id="groupFeedback" rows="4" spellcheck="true">Maya: no country, no breakup songs.
-Arjun: likes Kaytranada, old Bollywood, and Hindi hooks.
-Sam: wants songs people recognize but not top-40 radio all night.</textarea>
-
-          <div class="feedback-actions" aria-label="DJ steering controls">
-            <button type="button" data-feedback-type="energy-up" data-nudge="more energy">More energy</button>
-            <button type="button" data-feedback-type="energy-down" data-nudge="less energy">Less energy</button>
-            <button type="button" data-feedback-type="familiarity-up" data-nudge="more familiar">More familiar</button>
-            <button type="button" data-feedback-type="discovery-up" data-nudge="weirder">Weirder</button>
-            <button type="button" data-feedback-type="save-vibe" data-nudge="save the vibe">Save vibe</button>
-            <button type="button" data-feedback-type="kill-direction" data-nudge="kill this direction">Kill direction</button>
-            <button type="button" id="submitGroupFeedback" class="primary-action">Submit text</button>
-          </div>
-        </section>
-
-        <div class="columns">
-          <section>
-            <div class="section-heading">
-              <h3>Up next</h3>
-              <button type="button" id="advanceTrack" class="icon-button" title="Advance one track">Next</button>
-            </div>
-            <ol id="queueList" class="queue-list"></ol>
-          </section>
-
-          <section>
-            <div class="section-heading">
-              <h3>Why up next</h3>
-            </div>
-            <div id="intentChips" class="chip-board"></div>
           </section>
         </div>
+
+        <section class="feedback-panel cue-panel" aria-labelledby="feedback-title">
+          <div class="section-heading">
+            <div>
+                <span class="eyebrow">Feedback</span>
+                <h3 id="feedback-title">Feedback</h3>
+              </div>
+            <span id="feedbackStatus" class="source-status">Idle</span>
+          </div>
+
+          <div class="feedback-actions" aria-label="DJ steering controls">
+            <button type="button" data-feedback-type="energy-up" data-nudge="more energy" data-label="More lift">More lift</button>
+            <button type="button" data-feedback-type="energy-down" data-nudge="less energy" data-label="Ease off">Ease off</button>
+            <button type="button" data-feedback-type="familiarity-up" data-nudge="more familiar" data-label="More familiar">More familiar</button>
+            <button type="button" data-feedback-type="discovery-up" data-nudge="more discovery" data-label="More discovery">More discovery</button>
+            <button type="button" data-feedback-type="save-vibe" data-nudge="keep this vibe" data-label="Keep this vibe">Keep this vibe</button>
+            <button type="button" data-feedback-type="kill-direction" data-nudge="switch direction" data-label="Switch direction">Switch direction</button>
+          </div>
+        </section>
+
+        <section class="map-panel cue-panel" aria-labelledby="map-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Map</span>
+              <h3 id="map-title">Embedding map</h3>
+            </div>
+            <span id="mapStatus" class="source-status">Idle</span>
+          </div>
+          <div id="embeddingMap" class="embedding-map"></div>
+          <div id="mapLegend" class="map-legend"></div>
+        </section>
+
       </section>
     </main>
 
-    <script src="./app.js?v=cue-minimal-1"></script>
+    <script src="./app.js?v=cue-no-repeat-1"></script>
   </body>
 </html>

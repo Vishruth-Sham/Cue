@@ -4,16 +4,13 @@
 
 1. User opens Cue.
 2. User sees one main prompt: "What are we soundtracking?"
-3. User types or pastes anything:
+3. User types plain-language context only:
    - context
-   - playlist link
-   - YouTube video link or ID
-   - artists
-   - songs
    - location
    - group notes
-   - vetoes
-4. App summarizes what it understood.
+   - vibe
+   - constraints
+4. User adds Spotify playlists in the separate Sources area.
 5. User starts the DJ.
 6. App feeds a continuous queue.
 7. User and group steer from one feedback panel.
@@ -47,8 +44,9 @@ MVP version:
 
 - one shared feedback panel
 - host controls playback
-- structured feedback types can only be submitted once per session
-- free-text feedback can be submitted as needed
+- structured feedback types can only be submitted once per song
+- reranking is triggered at playback checkpoints rather than on every click
+- no live free-text feedback input in the current UI
 
 Later version:
 
@@ -82,6 +80,5 @@ The quick controls live beside group text feedback in one panel. They are shortc
 - Save vibe
 - Kill direction
 
-Each structured feedback type should only be submitted once per session. After submission, the control becomes disabled so the event log does not get spammed with repeated copies of the same signal.
-
-The user can also type live updates in the same panel.
+Each structured feedback type should only be submitted once per song. After submission, the control becomes disabled until the next track lands so the event log does not get spammed with repeated copies of the same signal.
+Each track is only eligible to play once in the current session. When the set is exhausted, the session should close cleanly instead of looping old tracks.

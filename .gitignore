@@ -1,8 +1,12 @@
 .DS_Store
 outputs/
 cue/.deps/
+cue/.venv/
 cue/.env
+cue/logs/
 cue/user_docs/
+cue/data/*.sqlite3
+cue/data/*.sqlite3-*
 .env
 __pycache__/
 *.pyc

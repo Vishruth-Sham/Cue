@@ -2,18 +2,21 @@
   <title>Cue logo</title>
   <desc>Vector recreation of the cue logo from the supplied PNG.</desc>
 
+  <rect x="40" y="40" width="1174" height="1174" rx="110" fill="url(#tile-bg)"/>
+  <rect x="40.5" y="40.5" width="1173" height="1173" rx="109.5" stroke="url(#tile-stroke)"/>
+
   <g id="mark" stroke-linecap="round" stroke-linejoin="round">
     <path
       id="cue-curve-back"
       d="M216 302 C395 302 503 344 627 513 C751 682 859 705 1038 705"
-      stroke="url(#glossy-black)"
+      stroke="url(#glossy-white)"
       stroke-width="32"
       filter="url(#soft-sheen)"
     />
     <path
       id="cue-curve-front"
       d="M216 705 C395 705 503 682 627 513 C751 344 859 302 1038 302"
-      stroke="url(#glossy-black)"
+      stroke="url(#glossy-white)"
       stroke-width="32"
       filter="url(#soft-sheen)"
     />
@@ -37,7 +40,7 @@
     id="wordmark"
     x="627"
     y="941"
-    fill="url(#glossy-black)"
+    fill="url(#glossy-white)"
     font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif"
     font-size="182"
     font-weight="400"
@@ -47,12 +50,20 @@
   >cue</text>
 
   <defs>
-    <linearGradient id="glossy-black" x1="0" y1="220" x2="0" y2="950" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#050505"/>
-      <stop offset="0.36" stop-color="#151515"/>
-      <stop offset="0.5" stop-color="#343434"/>
-      <stop offset="0.62" stop-color="#080808"/>
-      <stop offset="1" stop-color="#000000"/>
+    <linearGradient id="tile-bg" x1="627" y1="40" x2="627" y2="1214" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D1D28"/>
+      <stop offset="1" stop-color="#12121A"/>
+    </linearGradient>
+    <linearGradient id="tile-stroke" x1="40" y1="40" x2="1214" y2="1214" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="glossy-white" x1="0" y1="220" x2="0" y2="950" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.34" stop-color="#F7F7FB"/>
+      <stop offset="0.5" stop-color="#D9DBE8"/>
+      <stop offset="0.66" stop-color="#FBFBFF"/>
+      <stop offset="1" stop-color="#F2F4FF"/>
     </linearGradient>
     <linearGradient id="top-highlight" x1="216" y1="294" x2="1038" y2="697" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
@@ -60,7 +71,7 @@
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.3"/>
     </linearGradient>
     <filter id="soft-sheen" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.24"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.18"/>
     </filter>
   </defs>
 </svg>

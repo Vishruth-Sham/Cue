@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "description": "MVP feedback weighting policy. Explicit feedback is strongest, skips/kill-direction are negative, and silence checkpoints are weak positive signals that decay quickly.",
+  "defaultHalfLifeMinutes": 18,
+  "silenceHalfLifeMinutes": 8,
+  "maxAdjustment": 0.22,
+  "eventTypes": {
+    "initial-group-context": {
+      "weight": 0.6,
+      "halfLifeMinutes": 60,
+      "textMultiplier": 1.0
+    },
+    "free-text": {
+      "weight": 1.0,
+      "halfLifeMinutes": 24,
+      "textMultiplier": 1.0
+    },
+    "energy-up": {
+      "weight": 1.0,
+      "halfLifeMinutes": 18,
+      "energyDelta": 0.14,
+      "textMultiplier": 1.0
+    },
+    "energy-down": {
+      "weight": 1.0,
+      "halfLifeMinutes": 18,
+      "energyDelta": -0.14,
+      "textMultiplier": 1.0
+    },
+    "familiarity-up": {
+      "weight": 0.85,
+      "halfLifeMinutes": 22,
+      "familiarityDelta": 0.16,
+      "textMultiplier": 1.0
+    },
+    "discovery-up": {
+      "weight": 0.85,
+      "halfLifeMinutes": 22,
+      "discoveryDelta": 0.16,
+      "textMultiplier": 1.0
+    },
+    "save-vibe": {
+      "weight": 1.15,
+      "halfLifeMinutes": 30,
+      "continueDirection": 0.18,
+      "textMultiplier": 1.0
+    },
+    "kill-direction": {
+      "weight": 1.25,
+      "halfLifeMinutes": 28,
+      "continueDirection": -0.24,
+      "textMultiplier": 1.0
+    },
+    "checkpoint-30": {
+      "weight": 0.12,
+      "halfLifeMinutes": 8,
+      "continueDirection": 0.04,
+      "textMultiplier": 0.2
+    },
+    "checkpoint-60": {
+      "weight": 0.2,
+      "halfLifeMinutes": 8,
+      "continueDirection": 0.07,
+      "textMultiplier": 0.25
+    },
+    "song-completed": {
+      "weight": 0.38,
+      "halfLifeMinutes": 12,
+      "continueDirection": 0.12,
+      "textMultiplier": 0.35
+    },
+    "skip": {
+      "weight": 1.15,
+      "halfLifeMinutes": 20,
+      "continueDirection": -0.2,
+      "textMultiplier": 1.0
+    },
+    "owner-override": {
+      "weight": 1.35,
+      "halfLifeMinutes": 35,
+      "textMultiplier": 1.0
+    }
+  }
+}

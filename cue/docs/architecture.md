@@ -4,11 +4,10 @@
 
 ```text
 Free text + playlist links + group notes
-  -> intent extraction
-  -> session state
   -> provider playlist imports
   -> session setlist pool
-  -> per-round DJ selection
+  -> raw session context + feedback state
+  -> semantic shortlist + BGE rerank
   -> provider playback adapter
   -> feedback/event log
   -> updated session state
@@ -32,6 +31,7 @@ Free text + playlist links + group notes
 Responsibilities:
 
 - Serve the frontend during local development.
+- Provide FastAPI docs and typed request models for local debugging.
 - Load local `.env` configuration without exposing secrets.
 - OAuth token handling.
 - Provider API calls.
@@ -50,6 +50,15 @@ Current MVP endpoints:
 - `POST /api/embed`
 - `POST /api/enrich/lastfm`
 - `GET /api/graph`
+
+Run locally with:
+
+```bash
+cd cue
+python3 backend/server.py
+```
+
+Debug at `http://127.0.0.1:4173/docs`.
 
 ## Playback Providers
 
@@ -84,26 +93,27 @@ Spotify is still useful for controlling a user's real playback device through Sp
 
 ## Recommendation Brain
 
-The current prototype uses a small Python backend for the first real DJ-brain loop. Gemini can extract intent when a key is configured, and local heuristics/sample data remain as a fallback so the app still runs without provider credentials.
+The current prototype uses a small Python backend for the first real DJ-brain loop. It turns the brief, playlist pool, and decayed session feedback into a weighted session vector, then uses local embeddings plus optional BGE reranking to rank tracks from the imported setlist pool.
 
 The real product should not depend on a hand-built global graph as the main recommender. The better first architecture is a session-specific setlist pool built from playlists and user-provided sources.
 
 ```text
 Free-text brief
-  -> LLM extracts structured session intent
+  -> Cue keeps raw session context
   -> provider adapters fetch playlist tracks/videos
   -> Cue builds a session setlist pool
-  -> LLM/ranker chooses the next song from that pool
+  -> embeddings shortlist tracks from that pool
+  -> BGE reranker chooses the next queue from that shortlist
   -> playback adapter loads the next chosen track
   -> skips, vetoes, owner overrides, and saves update the session state
 ```
 
-### LLM Responsibilities
+### Context And Ranking Responsibilities
 
-- Turn free text into structured intent.
-- Preserve the user's language instead of forcing genre/theme dropdowns.
-- Extract scenario, group notes, vibe, energy arc, constraints, vetoes, language preferences, and reference sources.
-- Convert messy prompts like "late night but not sleepy" into usable DJ targets.
+- Preserve the user's raw language instead of forcing genre/theme dropdowns.
+- Combine the initial brief, source text, group notes, and checkpoint feedback.
+- Use embeddings to reduce the candidate pool.
+- Use BGE reranking to compare the raw context against candidate song metadata.
 - Explain why a song was chosen in human terms.
 
 ### Provider Responsibilities
@@ -149,7 +159,36 @@ Each round should use 1-2 LLM/ranking calls:
 1. **Shortlist call or deterministic filter**: reduce the pool to 10-30 plausible candidates using cheap rules: vetoes, already played, duration, provider availability, phase, and repetition limits.
 2. **DJ choice call**: ask the LLM to choose the next track from the shortlist and return structured JSON with the chosen track ID, backup IDs, and reason.
 
-The LLM should choose only from provided candidates. It should not invent songs during playback unless the setlist pool is too small.
+The LLM should choose only from provided candidates. It should not invent songs during playback.
+
+Current MVP rule: if the user supplies pasted set tracks, every visible recommendation should come from those set tracks. If the user supplies only playlist URLs before playlist import exists, Cue should show an import-pending empty queue rather than using fallback graph songs.
+
+### Mid-Session Timing
+
+Cue should not wait until a song ends before deciding what comes next. For every playing track, schedule two recommendation checks:
+
+- First check at roughly `30%` of the current song duration: collect fresh feedback, playback errors, skips, and group vetoes; refresh the candidate shortlist if the session state changed.
+- Second check at roughly `60%` of the current song duration: lock the next-track decision, pick backups, and prepare provider playback IDs.
+
+The exact timestamps should use real provider duration when available, falling back to Cue's known `durationMs`. Short tracks should clamp these checks so they do not happen too close together.
+
+This gives the system enough time to respond to live feedback while keeping the next song ready before the current one ends. Later, Cue can add a final emergency check near `85%` only for playback failures or owner overrides.
+
+### Feedback Weighting Policy
+
+Feedback weighting should be data-configured, not hardcoded. The current MVP reads:
+
+```text
+cue/data/feedback_policy.json
+```
+
+The policy uses exponential decay:
+
+```text
+effective_weight = base_weight * 0.5 ** (age_seconds / half_life_seconds)
+```
+
+This lets explicit feedback matter immediately while older signals fade. Silence checkpoints are intentionally weak; they nudge Cue to continue the current direction only when there are no stronger skip, veto, or override signals.
 
 ### Ranking Signals
 
@@ -176,6 +215,19 @@ Current direction:
 - Build track embedding text from canonical title, artist, source playlist context, provider metadata, and derived tags.
 - Use Gemini `gemini-embedding-2` at 256 dimensions for semantic filtering.
 - Retrieve a semantic top set first, then apply rules and scoring before sending 10-30 candidates to Gemini.
+
+Current MVP storage:
+
+- Local SQLite cache at `cue/data/cue_memory.sqlite3`.
+- Cache key is normalized `artist + title`.
+- Cached data includes Last.fm profile JSON and Gemini embedding values when available.
+- This avoids repeated enrichment/embedding calls across local sessions.
+
+Target storage:
+
+- PostgreSQL for canonical tracks, playlists, sessions, feedback events, and user/group memory.
+- `pgvector` for semantic retrieval once the track pool is larger than a few manual lines.
+- Background jobs for playlist import, enrichment, re-embedding, and provider sync.
 
 ### Role Of Graphs
 
@@ -272,7 +324,6 @@ MVP:
 - videos from pasted YouTube playlist
 - pasted YouTube video links or IDs
 - manually pasted song/artist lists
-- static fallback sample data only when no provider source is available
 
 Later:
 

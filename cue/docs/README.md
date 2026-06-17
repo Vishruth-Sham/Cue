@@ -8,7 +8,8 @@ This folder is the searchable product memory for the continuous DJ MVP.
 - [MVP Scope](./mvp-scope.md): what to build first and what to avoid.
 - [User Experience](./user-experience.md): free-text flow, group mode, vetoes, and live controls.
 - [Architecture](./architecture.md): frontend, backend, provider adapters, recommendation loop, and data model.
-- [Backend MVP](./backend.md): local API, Gemini hook, Last.fm enrichment, embeddings, and fallback graph.
+- [Architecture Showcase](./architecture-showcase.md): polished, recruiter-friendly system story with diagrams.
+- [Backend MVP](./backend.md): local API, Gemini hook, Last.fm enrichment, embeddings, feedback policy, and setlist pool.
 - [Setlist Pool](./setlist-pool.md): playlist-derived candidate pool and per-round LLM selection.
 - [Design System](./design-system.md): palette, contrast, and visual rules.
 - [Backlog](./backlog.md): canonical open product, data, engineering, and research items.
@@ -23,12 +24,15 @@ Run the local backend from the project root:
 
 ```bash
 cd cue
-python3 backend/server.py
+uv sync
+uv run python backend/server.py
 ```
 
 Then open `http://127.0.0.1:4173/`.
 
-The backend loads `cue/.env` automatically when present. The prototype can still fall back to local heuristics and sample data, but the current development path uses the backend for session start, feedback, config status, Gemini embeddings, and Last.fm enrichment.
+Open `http://127.0.0.1:4173/docs` for FastAPI's live API docs and request tester.
+
+The backend loads `cue/.env` automatically when present. The current development path uses the FastAPI backend for session start, checkpoint feedback, config status, local or Gemini embeddings, Last.fm enrichment, reranking, and the session embedding map.
 
 ## Search Tags
 
@@ -54,3 +58,6 @@ Use these terms when searching the docs:
 - `lastfm`
 - `config-status`
 - `set-tracks`
+- `fastapi`
+- `uvicorn`
+- `docs`

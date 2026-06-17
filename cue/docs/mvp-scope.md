@@ -5,12 +5,12 @@
 Create a working web app that can:
 
 1. Accept a free-text session brief.
-2. Accept playlist links, pasted artists, song references, group notes, and vetoes in the same input model.
-3. Extract structured DJ intent.
-4. Generate an initial set plan.
-5. Maintain a rolling queue.
+2. Accept Spotify playlist links in a dedicated sources flow and keep the brief text-only.
+3. Build a playlist-bounded candidate pool.
+4. Rank the initial queue from raw session context.
+5. Maintain a rolling queue with no repeats.
 6. Let the user steer the session with natural controls.
-7. Log feedback for later recommendation improvements.
+7. Log feedback for later recommendation improvements and close the session cleanly when the set is exhausted.
 
 ## Build First
 
@@ -18,7 +18,7 @@ Create a working web app that can:
 - Free-text session prompt.
 - Spotify playlist link ingestion.
 - Group notes and veto input.
-- Session intent extraction using an LLM.
+- Raw session-context ranking with embeddings and reranking.
 - Candidate selection from Spotify playlist tracks, user top tracks, saved tracks, and search.
 - Queue control using Spotify playback APIs.
 - Live controls:

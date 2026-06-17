@@ -30,10 +30,10 @@ Canonical backlog for Cue. Use this for open product, data, engineering, design,
 
 - Design Cue so every session produces a durable event log.
 - Collect enough data over time to build a future Cue dataset for recommendation research.
-- Log prompts, playlist sources, imported pool tracks, LLM shortlists, selected tracks, backup tracks, reasons, confidence, skips, saves, vetoes, owner overrides, playback errors, and session phase changes.
-- Store both raw user text and structured interpreted intent, with clear user consent.
+- Log prompts, playlist sources, imported pool tracks, shortlists, selected tracks, backup tracks, reasons, confidence, skips, saves, vetoes, owner overrides, playback errors, and session phase changes.
+- Store raw user text, feedback events, and ranking metadata with clear user consent.
 - Track whether a recommendation was accepted, skipped quickly, vetoed, saved, replayed, or overridden.
-- Preserve the candidate set shown to the LLM for each decision so future analysis can compare chosen versus rejected options.
+- Preserve the candidate set shown to the reranker for each decision so future analysis can compare chosen versus rejected options.
 - Add privacy controls: export my data, delete my data, inspect/edit memory.
 - Separate personal memory from aggregate product analytics.
 - Avoid using provider-restricted data in ways that violate Spotify/YouTube terms.

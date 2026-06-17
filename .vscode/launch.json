@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Cue: FastAPI backend",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/cue/backend/server.py",
+      "cwd": "${workspaceFolder}/cue",
+      "python": "${workspaceFolder}/cue/.venv/bin/python",
+      "console": "integratedTerminal",
+      "env": {
+        "PORT": "4173"
+      },
+      "justMyCode": true
+    }
+  ]
+}

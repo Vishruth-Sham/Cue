@@ -275,7 +275,7 @@ Last.fm requires an API key but these read methods do not require user authentic
    - repeated artist too soon
    - unresolved playback ID for the current provider
 6. Shortlist 10-30 candidates using deterministic scoring.
-7. Ask Gemini to choose the next track from only that shortlist.
+7. Ask the reranker to score the next-track shortlist.
 8. Return:
    - chosen track ID
    - backup track IDs
@@ -321,7 +321,7 @@ score =
 
 Example signals:
 
-- `vibe_match`: overlaps with session intent tags like sunny, late-night, cinematic.
+- `vibe_match`: semantic similarity between raw session context and track metadata.
 - `energy_fit`: close to current target energy.
 - `phase_fit`: warmup, cruise, lift, peak, arrival.
 - `familiarity_fit`: known songs when the group wants recognizable tracks.
@@ -345,24 +345,22 @@ Build the shortlist with slots:
 - 2-4 energy-shift options
 - 1-2 wildcard options only if allowed
 
-For a tiny pool, pass fewer candidates. For a large pool, cap at about 30 so the LLM prompt stays readable and cheap.
+For a tiny pool, pass fewer candidates. For a large pool, cap the reranker shortlist so local latency stays usable.
 
-### Step 4: Ask Gemini To Choose
+### Step 4: Rerank The Shortlist
 
-Gemini receives only the shortlist, not the whole pool. Its job is taste judgment:
+BGE receives the raw session context and shortlist, not the whole pool. Its job is pairwise relevance scoring:
 
-- choose the best next track
-- choose backups
-- explain the fit
-- obey vetoes
-- keep the session arc coherent
+- score candidate fit against the current context
+- keep already-played tracks excluded
+- preserve metadata needed to explain the fit
+- return the queue in ranked order
 
-## Gemini Prompt Contract
+## Reranker Input Contract
 
-The LLM should receive:
+The reranker should receive:
 
 - session brief
-- structured intent
 - current phase
 - current/previous tracks
 - active feedback and vetoes
