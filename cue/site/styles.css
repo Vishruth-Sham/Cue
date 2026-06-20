@@ -788,6 +788,15 @@ h1 {
   grid-column: 1 / -1;
 }
 
+.local-first-note {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--quiet) !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
 footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1002,6 +1011,10 @@ footer > a:last-child {
   }
 
   .project-links {
+    grid-column: auto;
+  }
+
+  .local-first-note {
     grid-column: auto;
   }
 
