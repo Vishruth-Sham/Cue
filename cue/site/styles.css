@@ -799,7 +799,7 @@ h1 {
 
 footer {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   gap: 22px;
   align-items: center;
   min-height: 120px;
@@ -807,10 +807,6 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 13px;
-}
-
-footer p {
-  margin: 0;
 }
 
 footer > a:last-child {
@@ -1022,10 +1018,6 @@ footer > a:last-child {
     grid-template-columns: 1fr auto;
   }
 
-  footer p {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

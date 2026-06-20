@@ -1,5 +1,6 @@
 .DS_Store
 outputs/
+cue/video/
 cue/.deps/
 cue/.venv/
 cue/.env
