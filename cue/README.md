@@ -6,9 +6,9 @@ The product idea: users brief the DJ in plain English, add Spotify playlists as 
 
 ## Public Showcase
 
-The recruiter-facing GitHub Pages site lives in `cue/site/` and deploys automatically from `main`:
+The recruiter-facing GitHub Pages source lives in `cue/site/` and is published to the separate public showcase repository:
 
-<https://vishruth-sham.github.io/Cue/>
+<https://vishruth-sham.github.io/Cue-showcase/>
 
 The public page demonstrates the product concept in-browser. The full recommender remains local-first because it uses provider credentials, local model weights, and a SQLite cache.
 

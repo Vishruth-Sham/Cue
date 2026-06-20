@@ -148,10 +148,11 @@ If we revisit this later, default to:
 
 ## Current Deployment
 
-- Public URL: <https://vishruth-sham.github.io/Cue/>
+- Public URL: <https://vishruth-sham.github.io/Cue-showcase/>
+- Public repository: <https://github.com/Vishruth-Sham/Cue-showcase>
 - Source directory: `cue/site/`
-- Deployment workflow: `.github/workflows/pages.yml`
-- Trigger: changes to `cue/site/**` on `main`, or a manual workflow dispatch
+- Deployment source: the `main` branch root of the public showcase repository
+- Privacy boundary: the full Cue development repository remains private
 
 ## References
 
