@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cue is a continuous DJ that re-ranks what plays next as the room reacts.">
+    <meta name="theme-color" content="#0d0d12">
+    <meta property="og:title" content="Cue — Continuous DJ">
+    <meta property="og:description" content="A playlist-bounded recommendation engine that adapts while the music is playing.">
+    <meta property="og:type" content="website">
+    <title>Cue — Continuous DJ</title>
+    <link rel="icon" href="./assets/cue-logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Cue home">
+        <img src="./assets/cue-logo.svg" alt="">
+        <span>Cue</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#system">How it works</a>
+        <a href="#architecture">Architecture</a>
+        <a class="nav-source" href="https://github.com/Vishruth-Sham/Cue">View source</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Local-first ML prototype</p>
+          <h1 id="hero-title">Cue</h1>
+          <p class="hero-kicker">A continuous DJ that listens to the room.</p>
+          <p class="hero-summary">
+            Start with a free-text brief and Spotify playlists. Cue builds a bounded set,
+            learns from group feedback, and re-ranks the next track before the current one ends.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#system">See the loop</a>
+            <a class="text-link" href="https://github.com/Vishruth-Sham/Cue/blob/main/cue/docs/architecture-showcase.md">
+              Read the architecture <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="product-stage" aria-label="Interactive Cue product preview">
+          <div class="stage-header">
+            <div>
+              <span class="stage-label">Now playing</span>
+              <strong id="trackTitle">Sunset Lover</strong>
+              <span id="trackArtist">Petit Biscuit</span>
+            </div>
+            <div class="match-block">
+              <span>Live match</span>
+              <strong id="matchScore">88%</strong>
+            </div>
+          </div>
+
+          <div class="visualizer" aria-hidden="true">
+            <span style="--h: 32%"></span><span style="--h: 56%"></span><span style="--h: 42%"></span>
+            <span style="--h: 78%"></span><span style="--h: 61%"></span><span style="--h: 92%"></span>
+            <span style="--h: 48%"></span><span style="--h: 70%"></span><span style="--h: 38%"></span>
+            <span style="--h: 84%"></span><span style="--h: 52%"></span><span style="--h: 72%"></span>
+            <span style="--h: 44%"></span><span style="--h: 64%"></span><span style="--h: 35%"></span>
+            <span style="--h: 58%"></span><span style="--h: 76%"></span><span style="--h: 46%"></span>
+          </div>
+
+          <div class="playback-row">
+            <button class="play-button" id="playToggle" type="button" aria-label="Pause preview">
+              <span class="pause-icon" aria-hidden="true"></span>
+            </button>
+            <div class="timeline">
+              <div class="timeline-track">
+                <span id="timelineProgress"></span>
+                <i class="checkpoint checkpoint-one" title="30% rerank"></i>
+                <i class="checkpoint checkpoint-two" title="60% rerank"></i>
+              </div>
+              <div class="timeline-labels">
+                <span id="elapsedTime">1:08</span>
+                <span>3:58</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="steering">
+            <span>Steer the room</span>
+            <div class="steering-actions">
+              <button type="button" data-steer="lift">More lift</button>
+              <button type="button" data-steer="familiar">More familiar</button>
+              <button type="button" data-steer="vibe">Keep this vibe</button>
+            </div>
+          </div>
+
+          <div class="next-track">
+            <span class="stage-label">Prepared next</span>
+            <div>
+              <span class="track-number">02</span>
+              <div>
+                <strong id="nextTitle">Sweet Disposition</strong>
+                <span id="nextArtist">The Temper Trap</span>
+              </div>
+              <span class="next-match" id="nextMatch">84%</span>
+            </div>
+            <p id="decisionNote">Keeps the warm, propulsive direction while lifting the energy.</p>
+          </div>
+        </div>
+        <a class="hero-scroll" href="#system">The system behind the set <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="system-section" id="system" aria-labelledby="system-title">
+        <div class="section-edge" aria-hidden="true"><span>01</span> Recommendation loop</div>
+        <div class="section-intro">
+          <p class="eyebrow">The recommendation loop</p>
+          <h2 id="system-title">The set keeps changing because the room does.</h2>
+          <p>Cue separates the songs that are allowed from what the room wants right now.</p>
+        </div>
+
+        <div class="loop-grid">
+          <article>
+            <span class="step-number">01</span>
+            <h3>Bound the universe</h3>
+            <p>Spotify playlists become reference DNA. Tracks are imported, canonicalized, deduplicated, and enriched.</p>
+            <span class="step-output">Playlist pool</span>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <h3>Model the moment</h3>
+            <p>The free-text brief, current track, pool centroid, and decayed feedback combine into a live session vector.</p>
+            <span class="step-output">Session state</span>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <h3>Decide continuously</h3>
+            <p>Semantic retrieval narrows the pool, an optional cross-encoder reranks it, and played tracks are excluded.</p>
+            <span class="step-output">No-repeat queue</span>
+          </article>
+        </div>
+
+        <div class="checkpoint-strip" aria-label="Playback recommendation checkpoints">
+          <div class="checkpoint-copy">
+            <span class="eyebrow">Playback-aware</span>
+            <strong>Think before the song ends.</strong>
+          </div>
+          <div class="checkpoint-line">
+            <span class="line-fill"></span>
+            <div class="line-event event-start"><i></i><b>Start</b><span>Initial rank</span></div>
+            <div class="line-event event-thirty"><i></i><b>30%</b><span>Absorb feedback</span></div>
+            <div class="line-event event-sixty"><i></i><b>60%</b><span>Prepare transition</span></div>
+            <div class="line-event event-end"><i></i><b>End</b><span>Advance queue</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="architecture-section" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-intro">
+          <p class="eyebrow">Under the hood</p>
+          <h2 id="architecture-title">A recommendation system, disguised as a DJ.</h2>
+          <p>The MVP is deliberately local-first: inspectable state, cached enrichment, and models that can run without an API quota.</p>
+        </div>
+
+        <div class="architecture-layout">
+          <div class="architecture-flow" aria-label="Cue system architecture">
+            <div class="flow-column flow-inputs">
+              <span class="flow-heading">Inputs</span>
+              <div class="flow-node"><i class="node-violet"></i><span>Free-text brief</span></div>
+              <div class="flow-node"><i class="node-cyan"></i><span>Spotify playlists</span></div>
+              <div class="flow-node"><i class="node-pink"></i><span>Group feedback</span></div>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-column flow-core">
+              <span class="flow-heading">Cue engine</span>
+              <div class="engine-node">
+                <img src="./assets/cue-logo.svg" alt="">
+                <div>
+                  <strong>Session vector</strong>
+                  <span>Semantic shortlist</span>
+                  <span>BGE reranking</span>
+                </div>
+              </div>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-column flow-outputs">
+              <span class="flow-heading">Outputs</span>
+              <div class="flow-node"><i class="node-cyan"></i><span>Current track</span></div>
+              <div class="flow-node"><i class="node-violet"></i><span>Prepared queue</span></div>
+              <div class="flow-node"><i class="node-pink"></i><span>Feedback events</span></div>
+            </div>
+          </div>
+
+          <div class="technical-notes">
+            <div>
+              <span>Retrieval</span>
+              <strong>Local sentence embeddings</strong>
+            </div>
+            <div>
+              <span>Enrichment</span>
+              <strong>Spotify + Last.fm + YouTube</strong>
+            </div>
+            <div>
+              <span>Serving</span>
+              <strong>FastAPI + vanilla JavaScript</strong>
+            </div>
+            <div>
+              <span>Memory</span>
+              <strong>SQLite cache + event history</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="project-title">
+        <div>
+          <p class="eyebrow">Current build</p>
+          <h2 id="project-title">Made to be understood, inspected, and extended.</h2>
+        </div>
+        <p>
+          The full recommender runs locally because it uses private provider credentials,
+          local model weights, and an inspectable SQLite cache. This public page is a
+          frontend demonstration of the product concept.
+        </p>
+        <div class="project-links">
+          <a class="primary-link" href="https://github.com/Vishruth-Sham/Cue">Explore the repository</a>
+          <a class="text-link" href="https://github.com/Vishruth-Sham/Cue/tree/main/cue/docs">Browse the docs <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#top">
+        <img src="./assets/cue-logo.svg" alt="">
+        <span>Cue</span>
+      </a>
+      <p>Continuous music recommendation, built by Vishruth Sham.</p>
+      <a href="https://github.com/Vishruth-Sham/Cue">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

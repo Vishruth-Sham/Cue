@@ -9,6 +9,7 @@ This folder is the searchable product memory for the continuous DJ MVP.
 - [User Experience](./user-experience.md): free-text flow, group mode, vetoes, and live controls.
 - [Architecture](./architecture.md): frontend, backend, provider adapters, recommendation loop, and data model.
 - [Architecture Showcase](./architecture-showcase.md): polished, recruiter-friendly system story with diagrams.
+- [Hosting Plan](./hosting-plan.md): minimal free hosting strategy for public discoverability.
 - [Backend MVP](./backend.md): local API, Gemini hook, Last.fm enrichment, embeddings, feedback policy, and setlist pool.
 - [Setlist Pool](./setlist-pool.md): playlist-derived candidate pool and per-round LLM selection.
 - [Design System](./design-system.md): palette, contrast, and visual rules.

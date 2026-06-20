@@ -4,6 +4,14 @@ Cue is an MVP prototype for a free-text, context-aware continuous music DJ.
 
 The product idea: users brief the DJ in plain English, add Spotify playlists as reference DNA, add group preferences and vetoes, then let the system continuously manage the queue.
 
+## Public Showcase
+
+The recruiter-facing GitHub Pages site lives in `cue/site/` and deploys automatically from `main`:
+
+<https://vishruth-sham.github.io/Cue/>
+
+The public page demonstrates the product concept in-browser. The full recommender remains local-first because it uses provider credentials, local model weights, and a SQLite cache.
+
 ## Open The Prototype
 
 Run the local backend:
