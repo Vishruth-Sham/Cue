@@ -2,7 +2,7 @@
 
 Public product page for **Cue**, a local-first continuous DJ and music recommendation system.
 
-Live site: <https://vishruth-sham.github.io/Cue-showcase/>
+Live site: <https://cue-showcase.vercel.app/>
 
 ## Product Idea
 

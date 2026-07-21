@@ -3,7 +3,7 @@
   <h1>Cue</h1>
   <p><strong>Tell Cue what the moment needs. It handles what plays next.</strong></p>
   <p>
-    <a href="https://vishruth-sham.github.io/Cue-showcase/"><strong>Experience Cue</strong></a>
+    <a href="https://cue-showcase.vercel.app/"><strong>Experience Cue</strong></a>
     ·
     <a href="#run-cue">Run Cue</a>
     ·

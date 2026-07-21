@@ -4,7 +4,7 @@
 
 Make Cue easy to discover on the public internet while keeping local secrets, model weights, and FastAPI state secure.
 
-The first phase is now implemented as a GitHub Pages showcase.
+The first phase is now implemented as a Vercel-hosted showcase.
 
 ## Recommendation
 
@@ -19,14 +19,14 @@ That site should be:
 
 ## Recommended Stack
 
-### Primary choice: GitHub Pages
+### Primary choice: Vercel
 
 Why:
 
-- the repo already lives on GitHub
-- GitHub Pages can host static HTML, CSS, and JavaScript straight from a repository
-- project sites can live at `https://<owner>.github.io/<repo>`
-- it costs `$0`
+- it deploys static HTML, CSS, and JavaScript directly from the GitHub repository
+- every push to `main` can update the production site automatically
+- the showcase repository can remain private
+- the Hobby plan costs `$0` for personal projects
 
 Why it fits Cue right now:
 
@@ -44,7 +44,7 @@ Why:
 
 Why it is second for now:
 
-- GitHub Pages is the shortest path because the repo is already public there
+- Vercel is already connected to the repository and serving the production site
 
 ## What The Public Site Should Contain
 
@@ -87,7 +87,7 @@ For a portfolio project, reliability matters more than completeness.
 
 ### Phase 1: Static public presence
 
-Host the product page on GitHub Pages.
+Host the product page on Vercel.
 
 Contents:
 
@@ -117,14 +117,14 @@ Most likely paths:
 
 1. **Cloudflare Pages + Functions**
    - best if we simplify the backend into lightweight HTTP handlers
-2. **Vercel Hobby**
-   - good for personal projects, but usage is on the free Hobby tier and intended for non-commercial personal use
+2. **Vercel Functions**
+   - natural extension of the current hosting setup if a lightweight public backend is added
 3. **Render free web service**
    - possible for a small Python app, but free services are not the most confidence-inspiring demo path
 
 For Cue's current architecture, this should be considered later, not first.
 
-## Why GitHub Pages Is The Best First Move
+## Why Vercel Is The Best First Move
 
 The current objective is not "ship a production SaaS."
 
@@ -136,28 +136,27 @@ The current objective is:
 - make the technical depth obvious
 - avoid flaky demo infrastructure
 
-GitHub Pages is the cleanest path for that.
+Vercel is the cleanest path for that while allowing the source repository to stay private.
 
 ## Saved Decision
 
 If we revisit this later, default to:
 
-**Step 1:** publish static project page on GitHub Pages — implemented in `cue/site/`  
-**Step 2:** add short demo media  
+**Step 1:** publish the static project page on Vercel — implemented in `cue/site/`
+**Step 2:** add short demo media
 **Step 3:** only then consider public interactive hosting
 
 ## Current Deployment
 
-- Public URL: <https://vishruth-sham.github.io/Cue-showcase/>
-- Public repository: <https://github.com/Vishruth-Sham/Cue-showcase>
+- Public URL: <https://cue-showcase.vercel.app/>
+- Source repository: <https://github.com/Vishruth-Sham/Cue-showcase> (private)
 - Source directory: `cue/site/`
-- Deployment source: the `main` branch root of the public showcase repository
+- Deployment source: the `main` branch root of the showcase repository through Vercel
 - Privacy boundary: the full Cue development repository remains private
 
 ## References
 
-- GitHub Pages overview: <https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages>
-- GitHub Pages limits: <https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>
 - Cloudflare Pages overview: <https://developers.cloudflare.com/pages/>
+- Vercel deployments: <https://vercel.com/docs/deployments>
 - Vercel Hobby plan: <https://vercel.com/docs/plans/hobby>
 - Render pricing: <https://render.com/pricing>

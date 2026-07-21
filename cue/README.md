@@ -6,9 +6,9 @@ The product idea: users brief the DJ in plain English, add Spotify playlists as 
 
 ## Experience Cue
 
-The interactive product page lives in `cue/site/` and is published with GitHub Pages:
+The interactive product page lives in `cue/site/` and is deployed with Vercel:
 
-<https://vishruth-sham.github.io/Cue-showcase/>
+<https://cue-showcase.vercel.app/>
 
 The public page demonstrates the core experience in-browser. The recommendation engine runs locally so provider credentials, model weights, and session memory remain under the user's control.
 

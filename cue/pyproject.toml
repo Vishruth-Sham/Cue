@@ -1,7 +1,7 @@
 [project]
 name = "cue"
 version = "0.1.0"
-description = "Local backend and frontend prototype for Cue, a continuous music DJ."
+description = "Local backend and frontend for Cue, a continuous music DJ."
 requires-python = ">=3.11"
 dependencies = [
   "certifi>=2025.11.12",
