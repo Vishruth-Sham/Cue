@@ -34,6 +34,6 @@ Reason: Spotify does not provide enough analytics or stable recommendation primi
 
 ### MVP Website
 
-Decision: Start with a static prototype in plain HTML, CSS, and JavaScript.
+Decision: Start with a static experience in plain HTML, CSS, and JavaScript.
 
 Reason: It is easier to validate the UX and product logic before committing to a full stack.

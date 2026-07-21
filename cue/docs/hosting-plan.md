@@ -2,7 +2,7 @@
 
 ## Goal
 
-Make Cue discoverable on the public internet for free, in a way that is stable enough for recruiters and safe enough for a project that still relies on local secrets, local models, and a FastAPI backend.
+Make Cue easy to discover on the public internet while keeping local secrets, model weights, and FastAPI state secure.
 
 The first phase is now implemented as a GitHub Pages showcase.
 
@@ -15,7 +15,7 @@ That site should be:
 - free to host
 - easy to keep updated
 - linked from GitHub and later from a personal portfolio
-- good enough for a recruiter to understand the product in under 60 seconds
+- clear enough to understand the product in under 60 seconds
 
 ## Recommended Stack
 
@@ -31,7 +31,7 @@ Why:
 Why it fits Cue right now:
 
 - the current real app still depends on backend runtime, API keys, and local state
-- a recruiter-facing site does not need to expose secrets or run local models
+- the product page does not need to expose secrets or run local models
 - static hosting is more reliable than trying to keep a free backend alive
 
 ### Strong alternative: Cloudflare Pages
@@ -79,7 +79,7 @@ Reasons:
 - backend uses local `.env` secrets
 - local embeddings and reranker models are heavier than a simple static demo
 - SQLite plus local cache is fine for local iteration, but not the cleanest public-first deployment story
-- free backend platforms can sleep, cold start, or fail at the worst possible moment during a recruiter click
+- free backend platforms can sleep, cold start, or fail during a first product visit
 
 For a portfolio project, reliability matters more than completeness.
 
@@ -87,7 +87,7 @@ For a portfolio project, reliability matters more than completeness.
 
 ### Phase 1: Static public presence
 
-Host a recruiter-facing project page on GitHub Pages.
+Host the product page on GitHub Pages.
 
 Contents:
 
@@ -107,7 +107,7 @@ Add one of:
 - a silent GIF of the main flow
 - 3-4 annotated screenshots
 
-This is the highest-leverage improvement for recruiter scanning.
+This is the highest-leverage improvement for quickly understanding the experience.
 
 ### Phase 3: Optional lightweight live demo
 

@@ -1,6 +1,6 @@
-# Cue MVP Docs
+# Cue Product and Engineering Guide
 
-This folder is the searchable product memory for the continuous DJ MVP.
+This folder captures the product thinking and engineering behind Cue.
 
 ## Start Here
 
@@ -8,9 +8,9 @@ This folder is the searchable product memory for the continuous DJ MVP.
 - [MVP Scope](./mvp-scope.md): what to build first and what to avoid.
 - [User Experience](./user-experience.md): free-text flow, group mode, vetoes, and live controls.
 - [Architecture](./architecture.md): frontend, backend, provider adapters, recommendation loop, and data model.
-- [Architecture Showcase](./architecture-showcase.md): polished, recruiter-friendly system story with diagrams.
+- [Architecture Showcase](./architecture-showcase.md): visual system story with diagrams.
 - [Hosting Plan](./hosting-plan.md): minimal free hosting strategy for public discoverability.
-- [Demo Video](./demo-video.md): 45-second recruiter walkthrough storyboard and recording notes.
+- [Demo Video](./demo-video.md): short product walkthrough storyboard and recording notes.
 - [Backend MVP](./backend.md): local API, Gemini hook, Last.fm enrichment, embeddings, feedback policy, and setlist pool.
 - [Setlist Pool](./setlist-pool.md): playlist-derived candidate pool and per-round LLM selection.
 - [Design System](./design-system.md): palette, contrast, and visual rules.
@@ -20,7 +20,7 @@ This folder is the searchable product memory for the continuous DJ MVP.
 - [AI Coding Checklist](./ai-coding-checklist.md): guardrails for building with AI without losing details.
 - [Decision Log](./decision-log.md): product decisions made so far.
 
-## Prototype
+## Run Cue
 
 Run the local backend from the project root:
 

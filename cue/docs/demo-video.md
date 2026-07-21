@@ -2,7 +2,7 @@
 
 ## Goal
 
-Create a short, silent product walkthrough that lets a recruiter understand Cue without running the local backend.
+Create a short, silent product walkthrough that makes Cue clear without requiring a local setup.
 
 ## Format
 

@@ -1,6 +1,6 @@
 # Cue Showcase
 
-Public project page for **Cue**, a local-first continuous DJ and music recommendation prototype.
+Public product page for **Cue**, a local-first continuous DJ and music recommendation system.
 
 Live site: <https://vishruth-sham.github.io/Cue-showcase/>
 
@@ -18,4 +18,4 @@ Cue starts from a free-text brief and a bounded pool of Spotify tracks. During p
 - played-track exclusion and clean session completion
 - FastAPI backend with an inspectable SQLite memory layer
 
-This repository contains only the static public showcase. The full development repository remains private because the working prototype uses local provider credentials, model weights, logs, and session state.
+This directory contains the static product experience. The recommendation engine runs locally because it uses provider credentials, model weights, logs, and session state.

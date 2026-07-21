@@ -93,7 +93,7 @@ Spotify is still useful for controlling a user's real playback device through Sp
 
 ## Recommendation Brain
 
-The current prototype uses a small Python backend for the first real DJ-brain loop. It turns the brief, playlist pool, and decayed session feedback into a weighted session vector, then uses local embeddings plus optional BGE reranking to rank tracks from the imported setlist pool.
+The current system uses a small Python backend for the DJ-brain loop. It turns the brief, playlist pool, and decayed session feedback into a weighted session vector, then uses local embeddings plus optional BGE reranking to rank tracks from the imported setlist pool.
 
 The real product should not depend on a hand-built global graph as the main recommender. The better first architecture is a session-specific setlist pool built from playlists and user-provided sources.
 

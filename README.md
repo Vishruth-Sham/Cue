@@ -1,56 +1,61 @@
 <div align="center">
   <img src="cue/assets/cue-logo.svg" alt="Cue" width="96">
   <h1>Cue</h1>
-  <p><strong>A context-aware, continuous DJ for the moments a static playlist cannot anticipate.</strong></p>
+  <p><strong>Tell Cue what the moment needs. It handles what plays next.</strong></p>
   <p>
-    <a href="https://vishruth-sham.github.io/Cue-showcase/"><strong>View the live showcase</strong></a>
+    <a href="https://vishruth-sham.github.io/Cue-showcase/"><strong>Experience Cue</strong></a>
     ·
-    <a href="cue/README.md">Explore the prototype</a>
+    <a href="#run-cue">Run Cue</a>
     ·
-    <a href="cue/docs/README.md">Read the docs</a>
+    <a href="cue/docs/architecture-showcase.md">See how it works</a>
   </p>
 </div>
 
-## What is Cue?
+## The playlist is only the beginning
 
-Cue turns a natural-language brief and a set of playlist references into a live music session that adapts as the moment changes. Instead of asking people to configure genres, moods, and scenarios, Cue lets them describe what is happening in their own words.
+A playlist knows which songs belong together. It does not know who is in the car, how the room feels, what everyone is tired of, or where the night should go next.
+
+Cue does.
+
+Describe the moment in plain English, add the playlists that define your taste, and press play. Cue builds a set for the session, reads live feedback, and keeps choosing the right next track as the energy changes.
 
 > Road trip to Big Sur with four friends. Breezy indie dance, nostalgic but not cheesy. Start conversational, build energy after the first hour, and make the arrival feel cinematic. No country or sad acoustic songs.
 
-Playlist links define the session's musical DNA. Group preferences, vetoes, skips, and live feedback steer what plays next.
+## Built for a living room, not a listening profile
 
-## How it works
+- **Speak naturally.** Brief Cue like a person—no genre grids or mood menus.
+- **Bring your music.** Spotify playlists become creative source material, not a fixed queue.
+- **Make space for everyone.** Preferences and vetoes shape the session without flattening it into an average.
+- **Steer in the moment.** Ask for more lift, more discovery, something familiar, or a complete change of direction.
+- **Keep moving forward.** Cue prepares the next choice during playback and never falls back into songs already played.
+
+## One session, continuously remixed
 
 ```text
-Free-text brief + playlist sources
-                ↓
-       bounded setlist pool
-                ↓
-  enrichment + semantic retrieval
-                ↓
-      optional BGE reranking
-                ↓
-       next-track selection
-                ↓
- playback feedback updates the session
+Your brief + your playlists
+            ↓
+     a bounded setlist
+            ↓
+  semantic track selection
+            ↓
+      the next song
+            ↓
+live feedback reshapes the session
 ```
 
-The current prototype combines a browser-based DJ console with a FastAPI backend. It imports Spotify playlists, enriches track metadata through Last.fm, builds local Sentence Transformers embeddings, optionally reranks candidates with BGE, excludes played tracks, and maintains a time-decayed session state from live feedback.
+Cue separates two questions that music apps usually collapse: **what does this moment need?** and **which songs are allowed to answer it?**
 
-## Highlights
+That makes every recommendation grounded in music the group chose, while the order stays responsive to context, timing, and feedback.
 
-- Free-text session briefs instead of rigid genre or mood forms
-- Spotify playlists used as reference DNA, not static queues
-- Local semantic retrieval with reusable SQLite track memory
-- Optional BGE cross-encoder reranking over the best candidates
-- Feedback checkpoints during playback so the next track is ready in time
-- Group-aware controls for energy, familiarity, discovery, and direction
-- Inspectable embedding map, event flow, and FastAPI request surface
-- Played-track exclusion and clean session completion
+## Under the hood
 
-## Run locally
+Cue pairs a browser-based DJ console with a FastAPI recommendation engine. Spotify playlist ingestion creates a bounded setlist; Last.fm enrichment and local Sentence Transformers embeddings make it searchable; optional BGE reranking sharpens the final choice. A time-decayed session memory carries the brief, the current track, and recent feedback into every decision.
 
-Requirements: Python 3.11+ and [`uv`](https://docs.astral.sh/uv/).
+The result is a recommendation loop, not a one-time playlist generator.
+
+## Run Cue
+
+Requires Python 3.11+ and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/Vishruth-Sham/Cue.git
@@ -59,25 +64,17 @@ uv sync
 uv run python backend/server.py
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173) for the app or [http://127.0.0.1:4173/docs](http://127.0.0.1:4173/docs) for the API explorer.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The API explorer is available at [http://127.0.0.1:4173/docs](http://127.0.0.1:4173/docs).
 
-Provider credentials are optional and belong in `cue/.env`. See [`cue/README.md`](cue/README.md) for configuration details and the full prototype guide. The first local embedding request may download the configured Sentence Transformers model.
+Provider credentials are optional and belong in `cue/.env`. See the [configuration guide](cue/README.md) for the available integrations.
 
-## Repository guide
+## Explore the system
 
-```text
-cue/
-├── index.html, styles.css, app.js   # Local product interface
-├── backend/                         # FastAPI application and DJ logic
-├── data/                            # Feedback policy and sample music graph
-├── artifacts/                       # Embedding-map reducer and clusterer
-├── site/                            # Static public showcase
-├── scripts/                         # Demo capture tooling
-└── docs/                            # Product, UX, architecture, and build notes
-```
-
-Start with the [product brief](cue/docs/product-brief.md), then explore the [architecture](cue/docs/architecture.md), [backend design](cue/docs/backend.md), and [decision log](cue/docs/decision-log.md).
+- [Product vision](cue/docs/product-brief.md)
+- [Recommendation architecture](cue/docs/architecture-showcase.md)
+- [Experience principles](cue/docs/user-experience.md)
+- [Backend and ranking engine](cue/docs/backend.md)
 
 ---
 
-Cue is an early-stage product prototype exploring a simple thesis: a great DJ does more than recommend songs—it manages context, timing, transitions, constraints, and the room.
+**A great DJ does more than recommend songs. It manages context, timing, transitions, constraints, and the room.**

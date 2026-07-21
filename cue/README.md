@@ -1,18 +1,18 @@
 # Cue
 
-Cue is an MVP prototype for a free-text, context-aware continuous music DJ.
+Cue is a free-text, context-aware continuous music DJ.
 
 The product idea: users brief the DJ in plain English, add Spotify playlists as reference DNA, add group preferences and vetoes, then let the system continuously manage the queue.
 
-## Public Showcase
+## Experience Cue
 
-The recruiter-facing GitHub Pages source lives in `cue/site/` and is published to the separate public showcase repository:
+The interactive product page lives in `cue/site/` and is published with GitHub Pages:
 
 <https://vishruth-sham.github.io/Cue-showcase/>
 
-The public page demonstrates the product concept in-browser. The full recommender remains local-first because it uses provider credentials, local model weights, and a SQLite cache.
+The public page demonstrates the core experience in-browser. The recommendation engine runs locally so provider credentials, model weights, and session memory remain under the user's control.
 
-## Open The Prototype
+## Run Cue
 
 Run the local backend:
 
@@ -26,7 +26,7 @@ Then open `http://127.0.0.1:4173/`.
 
 API docs and a live request tester are available at `http://127.0.0.1:4173/docs`.
 
-No frontend build step is required. The current version is a local HTML/CSS/JS app served by a FastAPI/Uvicorn backend. It supports backend session start/feedback, config status, local Sentence Transformers embeddings, Last.fm enrichment, BGE reranking, embedding-map visualization, bounded setlist-pool recommendations, played-track exclusion, and clean session completion when the set is exhausted.
+No frontend build step is required. Cue is a local HTML/CSS/JS app served by a FastAPI/Uvicorn backend. It supports session start and feedback, configuration status, local Sentence Transformers embeddings, Last.fm enrichment, BGE reranking, embedding-map visualization, bounded setlist recommendations, played-track exclusion, and clean session completion when the set is exhausted.
 
 Backend logs are written to `cue/logs/cue.log` and `cue/logs/cue.error.log`.
 
@@ -90,9 +90,9 @@ cue/
 - Spotify/YouTube/Apple Music should be treated as provider infrastructure, not the recommendation brain.
 - The session brain belongs in this app.
 
-## Next Build Step
+## Product Direction
 
-Turn the backend prototype into a real setlist-pool recommender with:
+Continue expanding the setlist recommender with:
 
 - Spotify/YouTube playlist ingestion
 - raw session-context ranking

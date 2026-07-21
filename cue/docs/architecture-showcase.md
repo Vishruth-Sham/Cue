@@ -2,7 +2,7 @@
 
 Cue is a continuous-DJ system: instead of generating a static playlist once, it keeps a bounded song universe alive during playback and re-decides what should happen next as the room reacts.
 
-This document is the polished architecture companion for demos, applications, and portfolio links. For implementation detail, see [Architecture](./architecture.md) and [Backend MVP](./backend.md).
+This document explains the product architecture behind Cue. For implementation detail, see [Architecture](./architecture.md) and [Backend](./backend.md).
 
 ## What Makes Cue Interesting
 
@@ -201,15 +201,15 @@ SQLite-backed memory keeps:
 - embedding vectors
 - readable debug summaries
 
-That makes the system much easier to inspect than a hidden in-memory prototype.
+That makes the system inspectable and keeps recommendation behavior grounded in visible data.
 
 ### Configurable ranking policy
 
 Feedback weighting is moved into configuration rather than buried in code. That makes experimentation safer and gives the recommendation loop a clear control surface.
 
-## What This Signals To Recruiters
+## Why These Decisions Matter
 
-Cue is not just a styled frontend or an LLM wrapper. It demonstrates:
+Cue is not a styled frontend or an LLM wrapper. Its architecture brings together:
 
 - product thinking about human-in-the-loop recommendation
 - stateful systems design
