@@ -78,3 +78,5 @@ Provider credentials are optional and belong in `cue/.env`. See the [configurati
 ---
 
 **A great DJ does more than recommend songs. It manages context, timing, transitions, constraints, and the room.**
+
+Built by [Vishruth Shambhat](https://vshamb.dev). More about this one [on my site](https://vshamb.dev/projects/cue).
